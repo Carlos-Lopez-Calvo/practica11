@@ -1,0 +1,14 @@
+// BIND9 options - Docker: listen-on any (el contenedor no tiene la IP del host).
+// Para la práctica: red 192.168.1.0/24, servidor 192.168.1.134 (documentar en memoria).
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    allow-query { any; };
+    forwarders {
+        8.8.8.8;
+        8.8.4.4;
+    };
+    dnssec-validation no;
+    auth-nxdomain no;
+    listen-on-v6 { none; };
+};

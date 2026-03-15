@@ -1,0 +1,29 @@
+# Práctica DNS BIND9 + Apache - Docker
+# Levantar: docker compose up -d
+# Ver logs: docker compose logs -f bind9
+
+services:
+  bind9:
+    image: ubuntu/bind9:latest
+    container_name: practia34-bind9
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./bind/zonas:/etc/bind/zonas
+      - ./bind/named.conf.options:/etc/bind/named.conf.options
+      - ./bind/named.conf.local:/etc/bind/named.conf.local
+    restart: unless-stopped
+    # Solo IPv4 (como pide la práctica)
+    command: ["-4", "-u", "bind"]
+
+  apache:
+    build: ./apache
+    container_name: practia34-apache
+    ports:
+      - "80:80"
+    volumes:
+      - ./apache/htdocs:/usr/local/apache2/htdocs
+    depends_on:
+      - bind9
+    restart: unless-stopped
